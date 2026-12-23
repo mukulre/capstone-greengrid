@@ -1,0 +1,10 @@
+.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+backend.hcl
+*.pem
+*.key
+inventory.ini
+__pycache__/
+.env
