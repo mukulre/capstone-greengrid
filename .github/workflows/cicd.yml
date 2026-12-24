@@ -1,0 +1,49 @@
+name: cicd
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**.md"]
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency: cicd-${{ github.ref }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -v
+  build:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build, smoke test, push to GitHub registry
+        run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}
+          TAG=${GITHUB_SHA::7}
+          docker build --label org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY -t $IMAGE:$TAG .
+          docker run -d -p 8000:8000 $IMAGE:$TAG
+          curl -fsS --retry 10 --retry-delay 2 --retry-all-errors http://localhost:8000/health
+          echo ${{ github.token }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker push $IMAGE:$TAG
+  deploy:
+    needs: build
+    runs-on: [self-hosted, greengrid]
+    environment: production
+    permissions: { packages: read }
+    steps:
+      - name: Deploy and verify health
+        run: |
+          echo ${{ github.token }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,} /opt/greengrid/deploy.sh ${GITHUB_SHA::7} ${{ inputs.simulate_failure || 'false' }}
