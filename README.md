@@ -5,7 +5,7 @@ Flask app in Docker on one EC2 VM. Terraform provisions, Ansible configures, Git
 flowchart LR
   Dev -->|pull request| GitHub --> Actions[Test and build] --> GHCR
   Actions -->|approval gate| Runner
-  subgraph AWS ap-south-1, VPC 10.20.0.0/16, public subnet
+  subgraph AWS["AWS ap-south-1, VPC 10.20.0.0/16, public subnet"]
     Runner --> App[Portal container :80]
     GHCR --> App
     App --> Prometheus --> Grafana
