@@ -1,0 +1,11 @@
+
+aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.
+
+Error: No valid credential sources found
+
+Please see https://developer.hashicorp.com/terraform/language/backend/s3
+for more information about providing credentials.
+
+Error: failed to refresh cached credentials, process provider error: error in
+credential_process: exit status 255
+

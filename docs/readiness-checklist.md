@@ -1,0 +1,12 @@
+# Security and production readiness
+- [ ] Ports 22/80 open to admin /32 only
+- [ ] IMDSv2 required; EBS and S3 encrypted; S3 public access blocked
+- [ ] VM and CI roles limited to named resources
+- [ ] No access keys in repo or GitHub; OIDC only
+- [ ] State remote, encrypted, locked, not in Git
+- [ ] Container runs as non-root
+- [ ] Backup and restore tested
+- [ ] Alerts confirmed by email
+- [ ] Change plan: PR, tests, approval, deploy, verify
+- [ ] Rollback plan: auto on failed health check; manual rollback workflow
+- [ ] Limitations: no HA, no TLS, no DR

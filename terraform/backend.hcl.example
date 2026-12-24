@@ -1,0 +1,5 @@
+bucket       = "gg-tfstate-<TEAM>-<ACCOUNT_ID>"
+key          = "greengrid/terraform.tfstate"
+region       = "ap-south-1"
+encrypt      = true
+use_lockfile = true

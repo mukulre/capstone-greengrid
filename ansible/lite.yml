@@ -1,0 +1,37 @@
+- hosts: web
+  become: true
+  tasks:
+    - ansible.builtin.apt:
+        name: [docker.io, docker-compose-v2, curl, cron]
+        update_cache: true
+        cache_valid_time: 3600
+    - ansible.builtin.service: { name: docker, state: started, enabled: true }
+    - ansible.builtin.user: { name: ubuntu, groups: docker, append: true }
+    - ansible.builtin.file: { path: "{{ item }}", state: directory, owner: ubuntu, mode: "0755" }
+      loop: [/opt/greengrid, /opt/greengrid/logs, /opt/runner]
+    - ansible.builtin.copy: { src: "{{ item }}", dest: /opt/greengrid/, owner: ubuntu, mode: "0755" }
+      loop: [deploy.sh, monitor.sh]
+    - ansible.builtin.copy: { content: "{{ topic }}\n", dest: /opt/greengrid/topic, owner: ubuntu }
+    - ansible.builtin.copy: { src: ../monitoring/, dest: /opt/greengrid/monitoring/, mode: "0644", directory_mode: "0755" }
+    - ansible.builtin.command: docker compose up -d
+      args: { chdir: /opt/greengrid/monitoring }
+      register: up
+      changed_when: "'Started' in up.stderr"
+    - ansible.builtin.cron: { name: gg-monitor, user: ubuntu, job: /opt/greengrid/monitor.sh }
+    - name: Download GitHub runner
+      ansible.builtin.unarchive:
+        src: "https://github.com/actions/runner/releases/download/v{{ runner_version }}/actions-runner-linux-x64-{{ runner_version }}.tar.gz"
+        dest: /opt/runner
+        remote_src: true
+        owner: ubuntu
+        creates: /opt/runner/config.sh
+    - ansible.builtin.command: ./config.sh --unattended --url https://github.com/{{ repo }} --token {{ runner_token }} --labels greengrid
+      args: { chdir: /opt/runner, creates: /opt/runner/.runner }
+      become_user: ubuntu
+      vars: { ansible_pipelining: true }
+      no_log: true
+    - ansible.builtin.command: ./svc.sh install ubuntu
+      args: { chdir: /opt/runner, creates: /opt/runner/.service }
+    - ansible.builtin.command: ./svc.sh start
+      args: { chdir: /opt/runner }
+      changed_when: false

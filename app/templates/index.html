@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GreenGrid Solar Portal</title>
+<style>body{font-family:system-ui;margin:1rem auto;max-width:800px;padding:0 1rem}
+.k{display:flex;gap:1rem;flex-wrap:wrap}.c{border:1px solid #ccc;border-radius:8px;padding:1rem;flex:1}
+table{width:100%;border-collapse:collapse;margin-top:1rem}td,th{border-bottom:1px solid #ddd;padding:.5rem;text-align:left}
+.Operational{color:#177a2b}.Warning{color:#a66a00}.Offline{color:#b00020}</style></head><body>
+<h1>Solar Farm Operations Portal</h1>
+<p>App version: <b>{{version}}</b> | App health: <b id="h">checking</b></p>
+<div class="k"><div class="c">Facilities<h2>{{s.total_facilities}}</h2></div>
+<div class="c">Generation<h2>{{s.total_generation_kw}} kW</h2></div>
+<div class="c">Offline<h2>{{s.offline}}</h2></div></div>
+<table><tr><th>Facility</th><th>Generation</th><th>Target</th><th>Status</th></tr>
+{% for f in items %}<tr><td>{{f.name}}</td><td>{{f.generation_kw}} kW</td><td>{{f.target_kw}} kW</td><td class="{{f.status}}">{{f.status}}</td></tr>{% endfor %}</table>
+<script>fetch('/health').then(r=>r.json()).then(d=>h.textContent=d.status).catch(()=>h.textContent='unreachable')</script>
+</body></html>

@@ -1,0 +1,7 @@
+groups:
+  - name: greengrid
+    rules:
+      - alert: PortalUnavailable
+        expr: min(up{job="app"}) == 0 or min(greengrid_healthy) == 0
+        for: 1m
+        labels: { severity: high }
