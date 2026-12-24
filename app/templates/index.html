@@ -1,15 +1,28 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>GreenGrid Solar Portal</title>
-<style>body{font-family:system-ui;margin:1rem auto;max-width:800px;padding:0 1rem}
-.k{display:flex;gap:1rem;flex-wrap:wrap}.c{border:1px solid #ccc;border-radius:8px;padding:1rem;flex:1}
-table{width:100%;border-collapse:collapse;margin-top:1rem}td,th{border-bottom:1px solid #ddd;padding:.5rem;text-align:left}
-.Operational{color:#177a2b}.Warning{color:#a66a00}.Offline{color:#b00020}</style></head><body>
-<h1>GreenGrid Solar Farm Operations Portal</h1>
-<p>App version: <b>{{version}}</b> | App health: <b id="h">checking</b></p>
-<div class="k"><div class="c">Facilities<h2>{{s.total_facilities}}</h2></div>
-<div class="c">Generation<h2>{{s.total_generation_kw}} kW</h2></div>
-<div class="c">Offline<h2>{{s.offline}}</h2></div></div>
-<table><tr><th>Facility</th><th>Generation</th><th>Target</th><th>Status</th></tr>
-{% for f in items %}<tr><td>{{f.name}}</td><td>{{f.generation_kw}} kW</td><td>{{f.target_kw}} kW</td><td class="{{f.status}}">{{f.status}}</td></tr>{% endfor %}</table>
-<script>fetch('/health').then(r=>r.json()).then(d=>h.textContent=d.status).catch(()=>h.textContent='unreachable')</script>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenGrid Solar Portal</title><style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#17261f;--line:#dde5e0}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1713;--card:#18231d;--ink:#e8f0eb;--line:#2c3a32}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0}
+header{background:#0d5c3a;color:#fff;padding:1.2rem}header h1{margin:0 0 .4rem;font-size:1.4rem}
+main{max-width:900px;margin:auto;padding:1rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.big{font-size:2rem;font-weight:700}
+.bar{background:var(--line);border-radius:6px;height:10px;overflow:hidden}.bar i{display:block;height:100%}
+.Operational{--c:#1f9d55}.Warning{--c:#d98e04}.Offline{--c:#d64545}
+.tag{color:#fff;background:var(--c);border-radius:99px;padding:.1rem .6rem;font-size:.8rem}.bar i{background:var(--c)}
+</style></head><body>
+<header><h1>GreenGrid Solar Farm Operations Portal</h1>
+Application version: <b>{{version}}</b> &middot; Application health: <b id="health">checking</b></header>
+<main><div class="grid">
+<div class="card">Total facilities<div class="big">{{s.total_facilities}}</div></div>
+<div class="card">Total generation<div class="big">{{s.total_generation_kw}} kW</div></div>
+<div class="card">Facilities offline<div class="big">{{s.offline}}</div></div></div>
+<div class="grid">{% for f in items %}{% set pct = (100 * f.generation_kw / f.target_kw)|round|int %}
+<div class="card {{f.status}}"><h3>{{f.name}}</h3><span class="tag">{{f.status}}</span>
+<p>{{f.generation_kw}} kW of {{f.target_kw}} kW ({{pct}}%)</p><div class="bar"><i style="width:{{pct}}%"></i></div></div>{% endfor %}</div></main>
+<script>
+const el=document.getElementById('health');
+function check(){fetch('/health').then(r=>r.json()).then(d=>el.textContent=d.status).catch(()=>el.textContent='unreachable')}
+check();setInterval(check,10000);
+</script></body></html>
