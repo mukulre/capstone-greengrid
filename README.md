@@ -1,18 +1,21 @@
-# GreenGrid Solar Farm Operations Portal
-Flask app in Docker on one EC2 VM, built with Terraform, configured with Ansible, released by GitHub Actions (OIDC), watched by CloudWatch.
+# GreenGrid Solar Farm Operations and Reliability Portal
+Flask app in Docker on one EC2 VM. Terraform provisions, Ansible configures, GitHub Actions releases, Prometheus and Grafana monitor.
 
 ```mermaid
 flowchart LR
-  Dev-->GitHub-->Actions
-  Actions-->|OIDC, push image|ECR
-  Actions-->|SSM deploy|EC2
-  User-->|HTTP 80, admin IP|EC2
-  subgraph VPC 10.20.0.0/16 - public subnet 10.20.1.0/24
-  EC2
+  Dev -->|pull request| GitHub --> Actions[Test and build] --> GHCR
+  Actions -->|approval gate| Runner
+  subgraph AWS ap-south-1, VPC 10.20.0.0/16, public subnet
+    Runner --> App[Portal container :80]
+    GHCR --> App
+    App --> Prometheus --> Grafana
+    Monitor[cron health check] --> App
   end
-  ECR-->EC2
-  EC2-->CloudWatch-->SNS-->Email
-  EC2-->S3[(S3 backups)]
+  Monitor --> ntfy[ntfy alert]
+  Admin -->|HTTP and SSH from one IP| App
+  Admin --> S3[(S3 backup and Terraform state)]
 ```
 
-Run locally: `pip install -r requirements-dev.txt && python -m pytest`
+- Tests: `python -m pytest -v`
+- Records and evidence: `docs/final/` and `docs/evidence/`
+- Lab limitation: permissions blocked CloudWatch Logs, SNS and ECR, so open-source monitoring, ntfy and GHCR replace them. No VM IAM role or OIDC role is in place.
