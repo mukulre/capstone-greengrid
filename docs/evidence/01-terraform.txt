@@ -1,0 +1,19 @@
+2026-12-24T08:44:55+01:00
+data.aws_ami.ubuntu
+data.aws_availability_zones.az
+data.aws_caller_identity.me
+aws_instance.web
+aws_internet_gateway.igw
+aws_key_pair.admin
+aws_route_table.public
+aws_route_table_association.public
+aws_s3_bucket.artifacts
+aws_s3_bucket_public_access_block.artifacts
+aws_s3_bucket_server_side_encryption_configuration.artifacts
+aws_s3_bucket_versioning.artifacts
+aws_security_group.web
+aws_subnet.public
+aws_vpc.main
+bucket = "gg-p24-artifacts-868859238853"
+instance_id = "i-0452eb98769580004"
+public_ip = "13.206.123.64"

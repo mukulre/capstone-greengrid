@@ -1,0 +1,48 @@
+data.aws_availability_zones.az: Reading...
+data.aws_caller_identity.me: Reading...
+data.aws_ami.ubuntu: Reading...
+aws_vpc.main: Refreshing state... [id=vpc-02cfe838c661f9be2]
+aws_key_pair.admin: Refreshing state... [id=gg-p24-key]
+data.aws_caller_identity.me: Read complete after 0s [id=868859238853]
+aws_s3_bucket.artifacts: Refreshing state... [id=gg-p24-artifacts-868859238853]
+data.aws_availability_zones.az: Read complete after 0s [id=ap-south-1]
+data.aws_ami.ubuntu: Read complete after 0s [id=ami-01545e17d67f713fd]
+aws_internet_gateway.igw: Refreshing state... [id=igw-02892ceae9f32165a]
+aws_subnet.public: Refreshing state... [id=subnet-040ddcb823785cb93]
+aws_security_group.web: Refreshing state... [id=sg-0dbc2dc648bb2ab2f]
+aws_route_table.public: Refreshing state... [id=rtb-08725e0cb1094c8b1]
+aws_route_table_association.public: Refreshing state... [id=rtbassoc-033aa5a6d234c93e7]
+aws_instance.web: Refreshing state... [id=i-0452eb98769580004]
+aws_s3_bucket_versioning.artifacts: Refreshing state... [id=gg-p24-artifacts-868859238853]
+aws_s3_bucket_public_access_block.artifacts: Refreshing state... [id=gg-p24-artifacts-868859238853]
+aws_s3_bucket_server_side_encryption_configuration.artifacts: Refreshing state... [id=gg-p24-artifacts-868859238853]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+Warning: Value for undeclared variable
+
+The root module does not declare a variable named "alert_email" but a value
+was found in file "terraform.tfvars". If you meant to use this value, add a
+"variable" block to the configuration.
+
+To silence these warnings, use TF_VAR_... environment variables to provide
+certain "global" settings to all configurations in your organization. To
+reduce the verbosity of these warnings, use the -compact-warnings option.
+
+Warning: Value for undeclared variable
+
+The root module does not declare a variable named "github_sub_prefix" but a
+value was found in file "terraform.tfvars". If you meant to use this value,
+add a "variable" block to the configuration.
+
+To silence these warnings, use TF_VAR_... environment variables to provide
+certain "global" settings to all configurations in your organization. To
+reduce the verbosity of these warnings, use the -compact-warnings option.
+
+Warning: Values for undeclared variables
+
+In addition to the other similar warnings shown, 1 other variable(s) defined
+without being declared.

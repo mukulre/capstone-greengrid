@@ -1,0 +1,133 @@
+CONTAINER ID   IMAGE                                        COMMAND                  CREATED          STATUS          PORTS                                     NAMES
+5881222c309b   ghcr.io/mukulre/capstone-greengrid:fb53ae6   "gunicorn -b 0.0.0.0…"   11 minutes ago   Up 11 minutes   0.0.0.0:80->8000/tcp, [::]:80->8000/tcp   greengrid
+e3d343791cc3   prom/prometheus:v3.5.0                       "/bin/prometheus --c…"   40 minutes ago   Up 40 minutes   127.0.0.1:9090->9090/tcp                  monitoring-prometheus-1
+8cccca24a23a   grafana/grafana:12.1.0                       "/run.sh"                40 minutes ago   Up 40 minutes   127.0.0.1:3000->3000/tcp                  monitoring-grafana-1
+364b83286483   prom/node-exporter:v1.9.1                    "/bin/node_exporter …"   40 minutes ago   Up 40 minutes   9100/tcp                                  monitoring-node-exporter-1
+
+{"event": "request", "level": "INFO", "request_id": "f697626e43174805a9fd725e3d0b0006", "path": "/health", "status": 200, "ms": 0.18, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "04f629515dd645d1a81eb541bb479302", "path": "/metrics", "status": 200, "ms": 0.15, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "a34e5d6e98114a87846944a8a6182e51", "path": "/health", "status": 200, "ms": 0.32, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "924d26bcb23442b6b4159dcd379d2b4b", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "a58e33f9dc9f4ee0b1b1e07f4bce15ef", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "7888d2cf746d4c479137797b7fcccf33", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "3ca99cb4dfff457faaba38133b4729cc", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "dcf3eff9c5be4f8b9e52bf55c47ee6fa", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "8021db7032a84c2da74c4189899e83bc", "path": "/health", "status": 200, "ms": 0.12, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "e766b97661964d2793685de5fed6ec03", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "6f3e6546552e47989c85f4b89cb7da20", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "525e782e215e43a081e36177788a9cf2", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "039ef0c6160a48e38484b4d933ea42c6", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "64aae0227d68435293417c32394da0d9", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "3b601843cd9f4d5b885e3f0d6c4af7bc", "path": "/metrics", "status": 200, "ms": 0.14, "version": "fb53ae6"}
+[2026-12-24 07:34:00 +0000] [1] [INFO] Starting gunicorn 23.0.0
+[2026-12-24 07:34:00 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-12-24 07:34:00 +0000] [1] [INFO] Using worker: sync
+[2026-12-24 07:34:00 +0000] [7] [INFO] Booting worker with pid: 7
+{"event": "request", "level": "INFO", "request_id": "4a0526db454145098cb7f345a3efdba7", "path": "/health", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "d5ba119ec44546568766b12f654f30a8", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "b749c12017da4a8fa23ab40bb7798a10", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "f0dbbab142fd4ed3b1b15a4200983b1f", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "4ea117f2ca734e1bbd61a5833aa8b45d", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "1cf53962339c440eb4263a6ce52cd716", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "9cc9f3d26ca84833a6ccd460d5e925fb", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "a39bc4d3433a410ba9756e34104349d7", "path": "/health", "status": 200, "ms": 0.15, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "2f12014e54e847d193df8d80bf5f9e58", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "25ad050b826f457bb609651c27553cc6", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "773e79622ccd4feda25cf4869d80e9bd", "path": "/metrics", "status": 200, "ms": 0.13, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "f22a4d91243f4630800ae9d41295f50d", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "f60b7befa41a4c11b8060f367116e2d5", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "f08a57660a654e89943683fc422802ee", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "11723e198c3c4d14a2d893d92b7ed88b", "path": "/health", "status": 200, "ms": 0.16, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "de065ed61d6d4de78156e1fd33c5a360", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "866a926c49794b37b7cb70d7fbea8ac6", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "479f97e404aa42ea9a89c68e590a0309", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "8ba8a2cf906d42b2bf6175a43373def3", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "90be9a08530e45e3bbe7d7e4dc76b8ec", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "e5fc5697b3734ae0a942ff429ab4fa0f", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "2ebc9e5fe9584b6581411c3a263c915e", "path": "/health", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "f4a7f9923fe54db3ba3e6ea21977cc02", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "9fd3aaeafe2b45628575dd1584106b81", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "d41f9447e3e04c079eb2612f69f265a5", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "3c76ebf84edc4ba09712db95c51a8e31", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "a88fb912cfa54d6ba924fcd070e7199d", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "d37e3b16566b4c43bb2c2822d69a295a", "path": "/metrics", "status": 200, "ms": 0.12, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "36faa9df203d4f2a9ce72162af932f21", "path": "/health", "status": 200, "ms": 0.15, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "9a37e59991604826b44b2c00c6417471", "path": "/metrics", "status": 200, "ms": 0.13, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "4c53da31e7fc4d378f9eef1fd1eb9b91", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "8951e160fe074ee1821cd0817ca4e56d", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "24e87f7aea404c2d8fcbf4fd138361a3", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "41892fe4be1f41c295d95639bf159a3f", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "0d08e809985f4007b5b1d6e106bbc538", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "34502de6064a42bd8410e01fce867d89", "path": "/health", "status": 200, "ms": 0.14, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "da0f087d4e61481b9a58f36a3a75856e", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "0834dbdab0a04e4c813173579545a5c1", "path": "/metrics", "status": 200, "ms": 0.12, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "2a5454d3485b47148cbe3162f4e9ffb8", "path": "/metrics", "status": 200, "ms": 0.13, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "fe21196709124442bf8e22cc070d3a69", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "7c86da10e6f9481498e45a41f498998b", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "adc24a3d7bbc47f5b4c4bda9ab735aed", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "680b606186004d4bbdbd6937a418e121", "path": "/health", "status": 200, "ms": 0.12, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "67a149922d92414d8bb6289e48a01208", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "e296672f0bae43a1979da251348d4f8e", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "790dffe5f53446ea857fc855a3cc3733", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "eafaecb351d546e0b91efcec8d73b4ea", "path": "/metrics", "status": 200, "ms": 0.13, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "1c66d808e0df49c8bd0655f10231308f", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "2f41b588899e41578debd1c26446ba6d", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "2a4fccd533194494a09f0ca86ce9ec2f", "path": "/health", "status": 200, "ms": 0.15, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "42a970d2735146c68eb92af873a9a84b", "path": "/metrics", "status": 200, "ms": 0.13, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "c1a29a7620c2496a854254c703f40ae5", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "04e9ecbc61dd43fd93c804a7ea95f6a3", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "a19bc0ab2187455ebf737490c6963264", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "01304cfcc5b34c1c8b02470bfe724d1f", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "8b0a36a489694c5390898b0eb07bd584", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "5b0ea9a15c1640cf8a3f6b2c7a836e66", "path": "/health", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "56391b1b0f784783af91d1aeef95891b", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "476ef32c6937488cac997b4e49f7eedc", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "47eee584fe3c44a596052294e2448cbb", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "ed356892138345dcb41bffcccf9d134e", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "e5cf3d741ea84dd4b29e04ce03774efb", "path": "/metrics", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "7547970073804648b3be098018a1c0cf", "path": "/metrics", "status": 200, "ms": 0.1, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "2eb02024910c496e913edc536c5e1f0c", "path": "/health", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "21fe91acb85b4c1ab1fad0a05a4a7cf4", "path": "/metrics", "status": 200, "ms": 0.09, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "1fd0b68869944cae8de1388f167b711b", "path": "/health", "status": 200, "ms": 0.11, "version": "fb53ae6"}
+{"event": "request", "level": "INFO", "request_id": "d1c9773e946e4378a4337e955ac1b0ef", "path": "/api/facilities", "status": 200, "ms": 0.17, "version": "fb53ae6"}
+
+2026-12-24T07:06:01+00:00 UP
+2026-12-24T07:07:01+00:00 UP
+2026-12-24T07:08:01+00:00 UP
+2026-12-24T07:09:02+00:00 UP
+2026-12-24T07:10:01+00:00 UP
+2026-12-24T07:11:01+00:00 UP
+2026-12-24T07:12:01+00:00 UP
+2026-12-24T07:13:01+00:00 UP
+2026-12-24T07:14:01+00:00 UP
+2026-12-24T07:15:01+00:00 UP
+2026-12-24T07:16:01+00:00 UP
+2026-12-24T07:17:01+00:00 UP
+2026-12-24T07:18:01+00:00 UP
+2026-12-24T07:19:01+00:00 UP
+2026-12-24T07:20:01+00:00 UP
+2026-12-24T07:21:01+00:00 UP
+2026-12-24T07:22:01+00:00 UP
+2026-12-24T07:23:01+00:00 UP
+2026-12-24T07:24:01+00:00 UP
+2026-12-24T07:25:01+00:00 UP
+2026-12-24T07:26:01+00:00 DOWN
+2026-12-24T07:27:01+00:00 DOWN
+2026-12-24T07:28:01+00:00 DOWN
+2026-12-24T07:29:01+00:00 DOWN
+2026-12-24T07:30:02+00:00 DOWN
+2026-12-24T07:31:01+00:00 DOWN
+2026-12-24T07:32:01+00:00 DOWN
+2026-12-24T07:33:01+00:00 UP
+2026-12-24T07:34:01+00:00 UP
+2026-12-24T07:35:01+00:00 UP
+2026-12-24T07:36:02+00:00 UP
+2026-12-24T07:37:01+00:00 UP
+2026-12-24T07:38:01+00:00 UP
+2026-12-24T07:39:01+00:00 UP
+2026-12-24T07:40:01+00:00 UP
+2026-12-24T07:41:01+00:00 UP
+2026-12-24T07:42:01+00:00 UP
+2026-12-24T07:43:01+00:00 UP
+2026-12-24T07:44:01+00:00 UP
+2026-12-24T07:45:01+00:00 UP

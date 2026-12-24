@@ -1,0 +1,26 @@
+2026-12-24T08:45:07+01:00
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    41  100    41    0     0    849      0 --:--:-- --:--:-- --:--:--   854
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Thu, 24 Dec 2026 07:45:07 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 41
+X-Request-ID: 1fd0b68869944cae8de1388f167b711b
+
+{"status":"healthy","version":"fb53ae6"}
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   352  100   352    0     0   7005      0 --:--:-- --:--:-- --:--:--  7040
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Thu, 24 Dec 2026 07:45:07 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 352
+X-Request-ID: d1c9773e946e4378a4337e955ac1b0ef
+
+{"facilities":[{"generation_kw":480,"name":"Coimbatore Solar Park","status":"Operational","target_kw":500},{"generation_kw":210,"name":"Madurai Solar Park","status":"Warning","target_kw":350},{"generation_kw":0,"name":"Tirunelveli Solar Park","status":"Offline","target_kw":400}],"summary":{"offline":1,"total_facilities":3,"total_generation_kw":690}}
